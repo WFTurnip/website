@@ -1,11 +1,11 @@
 #!/usr/local/bin/fontforge
 Open($1);
-# RemoveAnchorClass("Marks");
-# RemoveLookupSubtable("mark-1");
-# RemoveLookup("mark");
-# AddLookup("mark", "gpos_mark2base", 0, [["mark", [["latn", ["dflt"]]]]]);
-# AddLookupSubtable("mark", "mark-1");
-# AddAnchorClass("Marks", "default", "mark-1");
+RemoveAnchorClass("Marks");
+RemoveLookupSubtable("mark-1");
+RemoveLookup("mark");
+AddLookup("mark", "gpos_mark2base", 0, [["mark", [["latn", ["dflt"]]]]]);
+AddLookupSubtable("mark", "mark-1");
+AddAnchorClass("Marks", "default", "mark-1");
 DirectoryName = $filename:t:r;
 BaseWidth = 500;
 if($fontname == "Makina");
@@ -62,7 +62,7 @@ Select(0u0074); SetGlyphClass("base"); SetWidth(BaseWidth); Import("./" + Direct
 Select(0u0076); SetGlyphClass("base"); SetWidth(BaseWidth); Import("./" + DirectoryName + "/uni0076.svg", 0, 16); AddAnchorPoint("Marks", "base", BaseGlyphAnchorPointX, BaseGlyphAnchorPointY);
 Select(0u0078); SetGlyphClass("base"); SetWidth(BaseWidth); Import("./" + DirectoryName + "/uni0078.svg", 0, 16); AddAnchorPoint("Marks", "base", BaseGlyphAnchorPointX, BaseGlyphAnchorPointY);
 Select(0u0079); SetGlyphClass("base"); SetWidth(BaseWidth); Import("./" + DirectoryName + "/uni0079.svg", 0, 16); AddAnchorPoint("Marks", "base", BaseGlyphAnchorPointX, BaseGlyphAnchorPointY);
-Select(0u007a); SetGlyphClass("base"); SetWidth(BaseWidth); Import("./" + DirectoryName + "/uni007a.svg", 0, 16); AddAnchorPoint("Marks", "base", BaseGlyphAnchorPointX, BaseGlyphAnchorPointY); 
+Select(0u007a); SetGlyphClass("base"); SetWidth(BaseWidth); Import("./" + DirectoryName + "/uni007a.svg", 0, 16); AddAnchorPoint("Marks", "base", BaseGlyphAnchorPointX, BaseGlyphAnchorPointY);
 Save($1);
 Close();
 Quit(0);
