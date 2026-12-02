@@ -1,9 +1,10 @@
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.179/build/three.module.js";
 import RAPIER from "https://cdn.jsdelivr.net/npm/@dimforge/rapier3d-compat@0.12.0/+esm";
 await RAPIER.init();
-// ----------------
-// 各種金属の設定（色、粗さ、メタル感、物理的な重さ）
-// ----------------
+/**
+ * 各種金属の設定（色、粗さ、メタル感、物理的な重さ）
+ * @type {{[key: string]: {name: string, color: number, roughness: number, metalness: number, density: number, textColor: string}}}
+ */
 const METAL_TYPES = {
     gold: {name: "金", color: 0xffd700, roughness: 0.15, metalness: 0.9, density: 1.5, textColor: "#ffd700"},
     silver: {name: "銀", color: 0xe5e5e5, roughness: 0.20, metalness: 0.9, density: 1.2, textColor: "#e5e5e5"},
@@ -11,9 +12,11 @@ const METAL_TYPES = {
     iron: {name: "鉄", color: 0x7a7a7a, roughness: 0.40, metalness: 0.7, density: 1.1, textColor: "#aaa"},
     tin: {name: "錫", color: 0xa3b8cc, roughness: 0.30, metalness: 0.6, density: 0.9, textColor: "#a3b8cc"}
 };
-// ----------------
-// 🔥 【追加】動的にSVGからThree.js用テクスチャを作成する関数
-// ----------------
+/**
+ * 動的にSVGからThree.js用テクスチャを作成する関数
+ * @param {string} textLabel SVG内に表示する文字列（コインの表面に表示される文字）
+ * @returns {THREE.CanvasTexture}
+ */
 function createSVGTexture(textLabel) {
     const canvas = document.createElement('canvas');
     canvas.width = 512;
@@ -90,6 +93,12 @@ for (let i = 0; i < 16; i++) {
 // コイン生成
 // ----------------
 const bugs = [];
+/**
+ * コインのメッシュを作成する関数
+ * @param {typeof METAL_TYPES[keyof METAL_TYPES]} typeConfig
+ * @param {string} typeKey
+ * @returns {THREE.Group}
+ */
 function createBugMesh(typeConfig, typeKey) {
     const group = new THREE.Group();
     // 胴体マテリアルにSVGテクスチャを設定
@@ -112,6 +121,9 @@ function createBugMesh(typeConfig, typeKey) {
     group.add(body);
     return group;
 }
+/**
+ * コインをランダムに生成して物理世界に追加する関数
+ */
 function spawnBugs() {
     // 古いコインを削除
     for (const b of bugs) {
@@ -148,9 +160,9 @@ function spawnBugs() {
         }
     });
 }
-// ----------------
-// 占い判定
-// ----------------
+/**
+ * コインの表裏を判定して結果を表示する関数
+ */
 function judge() {
     const counts = {
         gold: {back: 0, belly: 0},

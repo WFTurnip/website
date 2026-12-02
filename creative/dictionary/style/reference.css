@@ -101,11 +101,6 @@ sub {
     font-variant-caps: all-small-caps;
 }
 
-nav {
-    column-count: 1;
-    column-rule-style: solid;
-}
-
 dl {
     column-count: 1;
     column-rule-style: solid;

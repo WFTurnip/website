@@ -1,5 +1,7 @@
 #navigation-table-of-contents {
     counter-reset: table-of-contents-chapter;
+    column-count: 1;
+    column-rule-style: solid;
 }
 
 #navigation-table-of-contents h2 {
