@@ -362,7 +362,7 @@ async function generateRoot(firstConsonant, secondConsonant, thirdConsonant) {
         partOfSpeechType.classList.add("part-of-speech");
         partOfSpeechType.textContent = vowelPartOfSpeechTypeArray[thirdVowel] + "詞";
         sectionTitle.append(partOfSpeechType);
-        main.appendChild(sectionTitle);
+        section.appendChild(sectionTitle);
         let details = document.createElement("details");
         let summary = document.createElement("summary");
         summary.textContent = vowelPartOfSpeechTypeArray[thirdVowel] + "詞の一覧";
