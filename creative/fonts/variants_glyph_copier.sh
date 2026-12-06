@@ -1,7 +1,7 @@
 #!/bin/bash
 fontname=("sulive" "zosokw")
 for dirname in "${fontname[@]}"; do
-    echo "ディレクトリ${dirname}の異体大文字から異体小文字へのコピーをします。"
+    echo "ディレクトリ${dirname}の異体大文字から異体小文字へのコピーをします．"
     # ISOLATE FORM --------------------------------------------------------------------
     cp "${dirname}"/uni0042.isol.svg "${dirname}"/uni0062.isol.svg # COPY B.ISOL b.ISOL
     cp "${dirname}"/uni0043.isol.svg "${dirname}"/uni0063.isol.svg # COPY C.ISOL c.ISOL
@@ -128,5 +128,5 @@ for dirname in "${fontname[@]}"; do
     cp "${dirname}"/uni0058.fin2.svg "${dirname}"/uni0078.fin2.svg # COPY X.FIN2 x.FIN2
     cp "${dirname}"/uni0059.fin2.svg "${dirname}"/uni0079.fin2.svg # COPY Y.FIN2 y.FIN2
     cp "${dirname}"/uni005a.fin2.svg "${dirname}"/uni007a.fin2.svg # COPY Z.FIN2 z.FIN2
-    echo "ディレクトリ${dirname}の異体大文字から異体小文字へのコピーが完了しました。"
+    echo "ディレクトリ${dirname}の異体大文字から異体小文字へのコピーが完了しました．"
 done

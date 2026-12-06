@@ -2,7 +2,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.179/build/three.mod
 import RAPIER from "https://cdn.jsdelivr.net/npm/@dimforge/rapier3d-compat@0.12.0/+esm";
 await RAPIER.init();
 /**
- * 各種金属の設定（色、粗さ、メタル感、物理的な重さ）
+ * 各種金属の設定（色，粗さ，メタル感，物理的な重さ）
  * @type {{[key: string]: {name: string, color: number, roughness: number, metalness: number, density: number, textColor: string}}}
  */
 const METAL_TYPES = {

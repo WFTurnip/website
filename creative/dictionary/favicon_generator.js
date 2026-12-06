@@ -8,7 +8,7 @@ const circleStyle = "@media(prefers-color-scheme: light){circle{fill: #000000;}}
 /**
  * 指定された子音の`index`に対応する最小値と最大値を返す関数
  * @param {number} index 子音の`index`
- * @returns `minMaxMap`配列の`index`番目の要素、存在しない場合は`[0, 0]`を返す関数
+ * @returns `minMaxMap`配列の`index`番目の要素，存在しない場合は`[0, 0]`を返す関数
  */
 function getMinMax(index) {
     return minMaxMap[index] || [0, 0];
@@ -56,7 +56,7 @@ async function writeSVG(filename, svg) {
 /**
  * `favicon`ディレクトリを生成する関数
  *
- * ディレクトリ内には、子ディレクトリである子`favicon`ファイルへのリンクが含まれる
+ * ディレクトリ内には，子ディレクトリである子`favicon`ファイルへのリンクが含まれる
  */
 async function generateIndex() {
     const dom = new JSDOM("<!DOCTYPE html><body></body>");
@@ -140,7 +140,7 @@ async function generateConsonantDirectory(firstConsonant) {
 /**
  * `favicon`ディレクトリを生成するスクリプト
  *
- * ディレクトリ内には、子ディレクトリである子`favicon`ファイルへのリンクが含まれる
+ * ディレクトリ内には，子ディレクトリである子`favicon`ファイルへのリンクが含まれる
  */
 async function generate() {
     const directoryName = path.join("favicon_index");

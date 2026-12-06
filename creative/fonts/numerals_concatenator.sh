@@ -1,8 +1,8 @@
 #!/bin/bash
-echo "結合するフォントのディレクトリ名を入力してください。"
+echo "結合するフォントのディレクトリ名を入力してください．"
 ls -d */
 read -p ">>> " dirname
-echo "ディレクトリ${dirname}の数字のタイムスタンプを更新します。"
+echo "ディレクトリ${dirname}の数字のタイムスタンプを更新します．"
 cat "${dirname}"/uni004b.svg "${dirname}"/uni0030.svg >"${dirname}"/uni0031.svg # CONCATENATE K 0 >1
 cat "${dirname}"/uni0054.svg "${dirname}"/uni0030.svg >"${dirname}"/uni0032.svg # CONCATENATE T 0 >2
 cat "${dirname}"/uni0053.svg "${dirname}"/uni0030.svg >"${dirname}"/uni0033.svg # CONCATENATE S 0 >3
@@ -12,4 +12,4 @@ cat "${dirname}"/uni0050.svg "${dirname}"/uni0030.svg >"${dirname}"/uni0036.svg 
 cat "${dirname}"/uni0048.svg "${dirname}"/uni0030.svg >"${dirname}"/uni0037.svg # CONCATENATE H 0 >7
 cat "${dirname}"/uni0046.svg "${dirname}"/uni0030.svg >"${dirname}"/uni0038.svg # CONCATENATE F 0 >8
 cat "${dirname}"/uni004d.svg "${dirname}"/uni0030.svg >"${dirname}"/uni0039.svg # CONCATENATE M 0 >9
-echo "ディレクトリ${dirname}の数字のタイムスタンプを更新しました。"
+echo "ディレクトリ${dirname}の数字のタイムスタンプを更新しました．"

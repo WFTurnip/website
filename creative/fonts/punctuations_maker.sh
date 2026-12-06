@@ -1,7 +1,7 @@
 #!/bin/bash
 fontname=("kodito" "lekuta" "lozegw" "makina" "piswpi" "polwgo" "silwki" "sulive" "xavani" "xesada" "xidili" "zosokw")
 for dirname in "${fontname[@]}"; do
-    echo "ディレクトリ${dirname}の約物文字のタイムスタンプを更新します。"
+    echo "ディレクトリ${dirname}の約物文字のタイムスタンプを更新します．"
     touch "${dirname}"/notdef.svg # NOTDEF GLYPH
     touch "${dirname}"/uni0021.svg # !
     touch "${dirname}"/uni0022.svg # "
@@ -34,5 +34,5 @@ for dirname in "${fontname[@]}"; do
     touch "${dirname}"/uni00b4.svg # ´
     touch "${dirname}"/uni00b6.svg # ¶
     touch "${dirname}"/uni25cc.svg # ◌
-    echo "ディレクトリ${dirname}の約物文字のタイムスタンプを更新しました。"
+    echo "ディレクトリ${dirname}の約物文字のタイムスタンプを更新しました．"
 done

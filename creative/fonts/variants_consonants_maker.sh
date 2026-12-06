@@ -1,7 +1,7 @@
 #!/bin/bash
 fontname=("sulive" "zosokw")
 for dirname in "${fontname[@]}"; do
-    echo "ディレクトリ${dirname}の異体文字のタイムスタンプを更新します。"
+    echo "ディレクトリ${dirname}の異体文字のタイムスタンプを更新します．"
     # ISOLATE FORM -----------------------------
     touch "${dirname}"/uni004b.isol.svg # K.ISOL
     touch "${dirname}"/uni0054.isol.svg # T.ISOL
@@ -62,5 +62,5 @@ for dirname in "${fontname[@]}"; do
     touch "${dirname}"/uni0048.fin2.svg # H.FIN2
     touch "${dirname}"/uni0046.fin2.svg # F.FIN2
     touch "${dirname}"/uni004d.fin2.svg # M.FIN2
-    echo "ディレクトリ${dirname}の異体文字のタイムスタンプを更新しました。"
+    echo "ディレクトリ${dirname}の異体文字のタイムスタンプを更新しました．"
 done

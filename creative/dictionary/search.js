@@ -17,7 +17,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     resultContainer.innerHTML = "";
     if (!searchWord) {
         const message = document.createElement("p");
-        message.textContent = "検索語が入力されていないので、検索を行いません。";
+        message.textContent = "検索語が入力されていないので，検索を行いません。";
         message.classList.add("warning");
         searchResultContainer.appendChild(message);
         return;
@@ -33,7 +33,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
     if (!consonants && !roots && !words) {
         const message = document.createElement("p");
-        message.textContent = "絞込設定が選択されていないので、絞り込み検索を行いません。";
+        message.textContent = "絞込設定が選択されていないので，絞り込み検索を行いません。";
         message.classList.add("warning");
         searchOptionContainer.appendChild(message);
     } else {

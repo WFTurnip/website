@@ -1,7 +1,7 @@
 #!/bin/bash
 fontname=("kodito" "lekuta" "lozegw" "makina" "piswpi" "polwgo" "silwki" "sulive" "xavani" "xesada" "xidili" "zosokw")
 for dirname in "${fontname[@]}"; do
-    echo "ディレクトリ${dirname}の音楽記号のタイムスタンプを更新します。"
+    echo "ディレクトリ${dirname}の音楽記号のタイムスタンプを更新します．"
     touch "${dirname}"/uni02ca.svg # 高揚音符
     touch "${dirname}"/uni02cf.svg # 低揚音符
     touch "${dirname}"/uni02cb.svg # 高抑音符
@@ -12,5 +12,5 @@ for dirname in "${fontname[@]}"; do
     touch "${dirname}"/uni02ec.svg # 低降音符
     touch "${dirname}"/uni02c9.svg # 高平音符
     touch "${dirname}"/uni02cd.svg # 低平音符
-    echo "ディレクトリ${dirname}の音楽記号のタイムスタンプを更新しました。"
+    echo "ディレクトリ${dirname}の音楽記号のタイムスタンプを更新しました．"
 done

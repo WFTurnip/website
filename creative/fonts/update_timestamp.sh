@@ -1,9 +1,9 @@
 #!/bin/bash
 fontname=("kodito" "lekuta" "lozegw" "makina" "piswpi" "polwgo" "silwki" "sulive" "xavani" "xesada" "xidili" "zosokw")
 for dirname in "${fontname[@]}"; do
-    echo "ディレクトリ${dirname}の総文字のタイムスタンプを更新します。"
+    echo "ディレクトリ${dirname}の総文字のタイムスタンプを更新します．"
     touch "${dirname}"/*.svg
-    echo "ディレクトリ${dirname}の総文字のタイムスタンプを更新しました。"
+    echo "ディレクトリ${dirname}の総文字のタイムスタンプを更新しました．"
 done
 # ======================================
 # sh brakets_maker.sh

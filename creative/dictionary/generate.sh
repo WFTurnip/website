@@ -19,7 +19,7 @@ all)
     node favicon_generator.js
     ;;
 *)
-    echo "無効な出力方式です。終了します。"
+    echo "無効な出力方式です．終了します．"
     exit 1
     ;;
 esac

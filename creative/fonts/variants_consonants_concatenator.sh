@@ -1,8 +1,8 @@
 #!/bin/bash
-echo "結合するフォントのディレクトリ名を入力してください。"
+echo "結合するフォントのディレクトリ名を入力してください．"
 echo "sulive/	zosokw/"
 read -p ">>> " dirname
-echo "ディレクトリ${dirname}の異体文字を結合します。"
+echo "ディレクトリ${dirname}の異体文字を結合します．"
 # ISOLATE FORM ------------------------------------------------------------------------------------------------------------------------------------
 cat "${dirname}"/uni004b.isol.svg "${dirname}"/uni005c.svg >"${dirname}"/uni0047.isol.svg                          # CONCATENATE K.ISOL \ >G.ISOL
 cat "${dirname}"/uni0054.isol.svg "${dirname}"/uni005c.svg >"${dirname}"/uni0044.isol.svg                          # CONCATENATE T.ISOL \ >D.ISOL
@@ -75,4 +75,4 @@ cat "${dirname}"/uni0046.fin2.svg "${dirname}"/uni005c.svg >"${dirname}"/uni0056
 cat "${dirname}"/uni004d.fin2.svg "${dirname}"/uni005c.svg >"${dirname}"/uni004e.fin2.svg                          # CONCATENATE M.FIN2 \ >N.FIN2
 cat "${dirname}"/uni0053.fin2.svg "${dirname}"/uni005c.svg "${dirname}"/uni0030.svg >"${dirname}"/uni004a.fin2.svg # CONCATENATE S.FIN2 \ 0 >J.FIN2
 cat "${dirname}"/uni0051.fin2.svg "${dirname}"/uni005c.svg "${dirname}"/uni0030.svg >"${dirname}"/uni0059.fin2.svg # CONCATENATE Q.FIN2 \ 0 >Y.FIN2
-echo "ディレクトリ${dirname}の異体文字を結合しました。"
+echo "ディレクトリ${dirname}の異体文字を結合しました．"

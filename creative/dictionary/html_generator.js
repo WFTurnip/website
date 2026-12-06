@@ -6,7 +6,7 @@ const {html: beautify} = jsBeatify;
 import {consonantArray, consonantConceptArray, consonantPronunciationArray, consonantPlaceArray, consonantRowArray, consonantPolarityArray, vowelArray, vowelCaseArray, vowelPartOfSpeechTypeArray, vowelPronunciationArray, vowelPronunciationReferenceArray, vowelBacknessArray, vowelRoundednessArray, vowelPartOfSpeechHorizontalTypeArray, vowelPartOfSpeechVerticalTypeArray, upperTongueConsonantArray, middleTongueConsonantArray, lowerTongueConsonantArray, upperTongueConceptArray, middleTongueConceptArray, lowerTongueConceptArray, affixConsonantArray, affixConceptArray, cantillationMarkArray, cantillationConceptArray, cantillationPronunciationArray, minMaxMap} from "./arraydata.js";
 /**
  * `index`HTMLファイルを生成する関数
- * `index`ファイルには、子ディレクトリである子HTMLファイルへのリンクが含まれる
+ * `index`ファイルには，子ディレクトリである子HTMLファイルへのリンクが含まれる
  */
 async function generateIndex() {
     let filename = path.join("html_index", "index.html");
@@ -97,9 +97,9 @@ async function generateIndex() {
     let htmlContent = beautify(dom.serialize(), {indent_size: 4, space_in_empty_paren: true});
     try {
         await fs.writeFile(filename, htmlContent);
-        console.log("ファイル" + filename + "を作成しました。");
+        console.log("ファイル" + filename + "を作成しました．");
     } catch (error) {
-        console.error("ファイル" + filename + "を作成できませんでした。", error);
+        console.error("ファイル" + filename + "を作成できませんでした．", error);
     }
 }
 /**
@@ -189,7 +189,7 @@ async function generateConsonant(firstConsonant) {
     let bold = document.createElement("b");
     bold.textContent = consonantConceptArray[firstConsonant];
     bold.classList.add("concept");
-    paragraph.append("この子音は", bold, "の概念を表す。");
+    paragraph.append("この子音は", bold, "の概念を表す");
     article.appendChild(paragraph);
     main.appendChild(article);
     let descriptionList = document.createElement("dl");
@@ -219,9 +219,9 @@ async function generateConsonant(firstConsonant) {
     let htmlContent = beautify(dom.serialize(), {indent_size: 4, space_in_empty_paren: true});
     try {
         await fs.writeFile(filename, htmlContent);
-        console.log("ファイル" + filename + "を作成しました。");
+        console.log("ファイル" + filename + "を作成しました．");
     } catch (error) {
-        console.error("ファイル" + filename + "を作成できませんでした。", error);
+        console.error("ファイル" + filename + "を作成できませんでした．", error);
     }
 }
 /**
@@ -232,9 +232,9 @@ async function generateConsonantDirectory(firstConsonant) {
     let directoryName = path.join("html_index", consonantArray[firstConsonant]);
     try {
         await fs.mkdir(directoryName, {recursive: true});
-        console.log("ディレクトリ" + directoryName + "を作成しました。");
+        console.log("ディレクトリ" + directoryName + "を作成しました．");
     } catch (error) {
-        console.error("ディレクトリ" + directoryName + "を作成できませんでした。", error);
+        console.error("ディレクトリ" + directoryName + "を作成できませんでした．", error);
     }
 }
 /**
@@ -347,7 +347,7 @@ async function generateRoot(firstConsonant, secondConsonant, thirdConsonant) {
     let bold = document.createElement("b");
     bold.textContent = consonantConceptArray[firstConsonant] + consonantConceptArray[secondConsonant] + consonantConceptArray[thirdConsonant];
     bold.classList.add("concept");
-    paragraph.append("この語根は", bold, "の概念を表す。");
+    paragraph.append("この語根は", bold, "の概念を表す");
     article.appendChild(paragraph);
     main.append(article);
     for (let thirdVowel = 0; thirdVowel < vowelArray.length; thirdVowel++) {
@@ -519,9 +519,9 @@ async function generateRoot(firstConsonant, secondConsonant, thirdConsonant) {
     let htmlContent = beautify(dom.serialize(), {indent_size: 4, space_in_empty_paren: true});
     try {
         await fs.writeFile(filename, htmlContent);
-        console.log("ファイル" + filename + "を作成しました。");
+        console.log("ファイル" + filename + "を作成しました．");
     } catch (error) {
-        console.error("ファイル" + filename + "を作成できませんでした。", error);
+        console.error("ファイル" + filename + "を作成できませんでした．", error);
     }
 }
 /**
@@ -531,9 +531,9 @@ async function generate() {
     let directoryName = path.join("html_index");
     try {
         await fs.mkdir(directoryName, {recursive: true});
-        console.log("ディレクトリ" + directoryName + "を作成しました。");
+        console.log("ディレクトリ" + directoryName + "を作成しました．");
     } catch (error) {
-        console.error("ディレクトリ" + directoryName + "を作成できませんでした。", error);
+        console.error("ディレクトリ" + directoryName + "を作成できませんでした．", error);
     }
     await generateIndex();
     for (let firstConsonant = 0; firstConsonant < consonantArray.length; firstConsonant++) {
@@ -545,6 +545,6 @@ async function generate() {
             }
         }
     }
-    console.log("ディレクトリ" + directoryName + "の内部データを生成完了。");
+    console.log("ディレクトリ" + directoryName + "の内部データを生成完了．");
 }
 await generate();

@@ -1,7 +1,7 @@
 #!/bin/bash
 fontname=("kodito" "lekuta" "lozegw" "makina" "piswpi" "polwgo" "silwki" "sulive" "xavani" "xesada" "xidili" "zosokw")
 for dirname in "${fontname[@]}"; do
-    echo "ディレクトリ${dirname}の基本大文字から基本小文字へのコピーをします。"
+    echo "ディレクトリ${dirname}の基本大文字から基本小文字へのコピーをします．"
     cp "${dirname}"/uni0041.svg "${dirname}"/uni0061.svg # COPY A a
     cp "${dirname}"/uni0042.svg "${dirname}"/uni0062.svg # COPY B b
     cp "${dirname}"/uni0043.svg "${dirname}"/uni0063.svg # COPY C c
@@ -28,5 +28,5 @@ for dirname in "${fontname[@]}"; do
     cp "${dirname}"/uni0058.svg "${dirname}"/uni0078.svg # COPY X x
     cp "${dirname}"/uni0059.svg "${dirname}"/uni0079.svg # COPY Y y
     cp "${dirname}"/uni005a.svg "${dirname}"/uni007a.svg # COPY Z z
-    echo "ディレクトリ${dirname}の基本大文字から基本小文字へのコピーが完了しました。"
+    echo "ディレクトリ${dirname}の基本大文字から基本小文字へのコピーが完了しました．"
 done
