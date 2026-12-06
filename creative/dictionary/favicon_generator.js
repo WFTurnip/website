@@ -48,9 +48,9 @@ async function writeSVG(filename, svg) {
     const content = beautify(svgString, {indent_size: 4, space_in_empty_paren: true});
     try {
         await fs.writeFile(filename, content);
-        console.log("ファイル" + filename + "を作成しました。");
+        console.log("ファイル" + filename + "を作成しました．");
     } catch (error) {
-        console.error("ファイル" + filename + "を作成できませんでした。", error);
+        console.error("ファイル" + filename + "を作成できませんでした．", error);
     }
 }
 /**
@@ -132,9 +132,9 @@ async function generateConsonantDirectory(firstConsonant) {
     let directoryName = path.join("favicon_index", consonantArray[firstConsonant]);
     try {
         await fs.mkdir(directoryName, {recursive: true});
-        console.log("ディレクトリ" + directoryName + "を作成しました。");
+        console.log("ディレクトリ" + directoryName + "を作成しました．");
     } catch (error) {
-        console.error("ディレクトリ" + directoryName + "を作成できませんでした。", error);
+        console.error("ディレクトリ" + directoryName + "を作成できませんでした．", error);
     }
 }
 /**
@@ -146,9 +146,9 @@ async function generate() {
     const directoryName = path.join("favicon_index");
     try {
         await fs.mkdir(directoryName, {recursive: true});
-        console.log("ディレクトリ" + directoryName + "を作成しました。");
+        console.log("ディレクトリ" + directoryName + "を作成しました．");
     } catch (error) {
-        console.error("ディレクトリ" + directoryName + "を作成できませんでした。", error);
+        console.error("ディレクトリ" + directoryName + "を作成できませんでした．", error);
     }
     await generateIndex();
     for (let firstConsonant = 0; firstConsonant < consonantArray.length; firstConsonant++) {
@@ -160,6 +160,6 @@ async function generate() {
             }
         }
     }
-    console.log("ディレクトリ" + directoryName + "の内部データを生成完了。");
+    console.log("ディレクトリ" + directoryName + "の内部データを生成完了．");
 }
 await generate();

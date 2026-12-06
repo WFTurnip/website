@@ -203,7 +203,7 @@ function judge() {
     } else if (score > 3) {
         fortuneStr = "👍 上昇気流に乗っています";
     } else if (score < 0) {
-        fortuneStr = "💤 試練の時。今は充電せよ";
+        fortuneStr = "💤 試練の時．今は充電せよ";
     }
     resultHtml += `<div style="margin-top:15px; font-size:22px; color:#ffeb3b; text-align:center;">${fortuneStr}</div>`;
     const text = document.getElementById("result");

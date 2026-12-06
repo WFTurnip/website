@@ -2,7 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import {consonantArray, consonantConceptArray, consonantPronunciationArray, vowelArray, vowelCaseArray, vowelPartOfSpeechTypeArray, vowelPronunciationArray} from "./arraydata.js";
 /**
- * `json_index`ディレクトリの内部データを生成するための関数。
+ * `json_index`ディレクトリの内部データを生成するための関数．
  */
 async function generateIndex() {
     let filename = path.join("json_index", "index.json");
@@ -18,9 +18,9 @@ async function generateIndex() {
     let pretty = JSON.stringify(object, null, 4);
     try {
         await fs.writeFile(filename, pretty);
-        console.log("ファイル" + filename + "を作成しました。");
+        console.log("ファイル" + filename + "を作成しました．");
     } catch (error) {
-        console.error("ファイル" + filename + "を作成できませんでした。", error);
+        console.error("ファイル" + filename + "を作成できませんでした．", error);
     }
 }
 /**
@@ -44,9 +44,9 @@ async function generateConsonant(firstConsonant) {
     let pretty = JSON.stringify(object, null, 4);
     try {
         await fs.writeFile(filename, pretty);
-        console.log("ファイル" + filename + "を作成しました。");
+        console.log("ファイル" + filename + "を作成しました．");
     } catch (error) {
-        console.error("ファイル" + filename + "を作成できませんでした。", error);
+        console.error("ファイル" + filename + "を作成できませんでした．", error);
     }
 }
 /**
@@ -58,9 +58,9 @@ async function generateConsonantDirectory(firstConsonant) {
     let directoryName = path.join("json_index", consonantArray[firstConsonant]);
     try {
         await fs.mkdir(directoryName, {recursive: true});
-        console.log("ディレクトリ" + directoryName + "を作成しました。");
+        console.log("ディレクトリ" + directoryName + "を作成しました．");
     } catch (error) {
-        console.error("ディレクトリ" + directoryName + "を作成できませんでした。", error);
+        console.error("ディレクトリ" + directoryName + "を作成できませんでした．", error);
     }
 }
 /**
@@ -91,9 +91,9 @@ async function generateRoot(firstConsonant, secondConsonant, thirdConsonant) {
     let pretty = JSON.stringify(object, null, 4);
     try {
         await fs.writeFile(filename, pretty);
-        console.log("ファイル" + filename + "を作成しました。");
+        console.log("ファイル" + filename + "を作成しました．");
     } catch (error) {
-        console.error("ファイル" + filename + "を作成できませんでした。", error);
+        console.error("ファイル" + filename + "を作成できませんでした．", error);
     }
 }
 /**
@@ -104,9 +104,9 @@ async function generate() {
     let directoryName = path.join("json_index");
     try {
         await fs.mkdir(directoryName, {recursive: true});
-        console.log("ディレクトリ" + directoryName + "を作成しました。");
+        console.log("ディレクトリ" + directoryName + "を作成しました．");
     } catch (error) {
-        console.error("ディレクトリ" + directoryName + "を作成できませんでした。", error);
+        console.error("ディレクトリ" + directoryName + "を作成できませんでした．", error);
     }
     await generateIndex();
     for (let firstConsonant = 0; firstConsonant < consonantArray.length; firstConsonant++) {
@@ -118,6 +118,6 @@ async function generate() {
             }
         }
     }
-    console.log("ディレクトリ" + directoryName + "の内部データを生成完了。");
+    console.log("ディレクトリ" + directoryName + "の内部データを生成完了．");
 }
 await generate();

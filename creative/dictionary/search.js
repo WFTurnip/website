@@ -17,7 +17,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     resultContainer.innerHTML = "";
     if (!searchWord) {
         const message = document.createElement("p");
-        message.textContent = "検索語が入力されていないので，検索を行いません。";
+        message.textContent = "検索語が入力されていないので，検索を行いません．";
         message.classList.add("warning");
         searchResultContainer.appendChild(message);
         return;
@@ -33,7 +33,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
     if (!consonants && !roots && !words) {
         const message = document.createElement("p");
-        message.textContent = "絞込設定が選択されていないので，絞り込み検索を行いません。";
+        message.textContent = "絞込設定が選択されていないので，絞り込み検索を行いません．";
         message.classList.add("warning");
         searchOptionContainer.appendChild(message);
     } else {
@@ -107,7 +107,7 @@ async function consonantsSearch(searchWordLower, isTrue, anyOptionTrue) {
     } catch (error) {
         console.error(error);
         const message = document.createElement("p");
-        message.textContent = "子音の取得に失敗しました。";
+        message.textContent = "子音の取得に失敗しました．";
         message.classList.add("warning");
         details.appendChild(message);
     }
@@ -156,7 +156,7 @@ async function rootsSearch(searchWordLower, isTrue, anyOptionTrue) {
     } catch (error) {
         console.error(error);
         const message = document.createElement("p");
-        message.textContent = "語根の取得に失敗しました。";
+        message.textContent = "語根の取得に失敗しました．";
         message.classList.add("warning");
         details.appendChild(message);
     }
@@ -220,7 +220,7 @@ async function wordsSearch(searchWordLower, isTrue, anyOptionTrue) {
     } catch (error) {
         console.error(error);
         const message = document.createElement("p");
-        message.textContent = "単語の取得に失敗しました。";
+        message.textContent = "単語の取得に失敗しました．";
         message.classList.add("warning");
         details.appendChild(message);
     }
@@ -236,7 +236,7 @@ async function fetchFileForSearch(searchWord) {
     const filename = "json_index" + "/" + encodeURIComponent(searchWord) + ".json";
     const response = await fetch(filename);
     if (!response.ok) {
-        throw new Error("檔案が見つかりませんでした。");
+        throw new Error("檔案が見つかりませんでした．");
     }
     return await response.json();
 }
