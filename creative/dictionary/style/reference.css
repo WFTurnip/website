@@ -33,23 +33,23 @@ main h6 {
 }
 
 main h2::before {
-    content: "第" counter(chapter, japanese-informal) "章\3000";
+    content: "\00A7" counter(chapter, numeral) ".\0009";
 }
 
 main h3::before {
-    content: "第" counter(section, japanese-informal) "節\3000";
+    content: "\00A7" counter(chapter, numeral) "." counter(section, numeral) "\0009";
 }
 
 main h4::before {
-    content: "第" counter(subsection, japanese-informal) "小節\3000";
+    content: "\00A7" counter(chapter, numeral) "." counter(section, numeral) "." counter(subsection, numeral) "\0009";
 }
 
 main h5::before {
-    content: "第" counter(article, japanese-informal) "条\3000";
+    content: "\00A7" counter(chapter, numeral) "." counter(section, numeral) "." counter(subsection, numeral) "." counter(article, numeral) "\0009";
 }
 
 main h6::before {
-    content: "第" counter(subarticle, japanese-informal) "項\3000";
+    content: "\00A7" counter(chapter, numeral) "." counter(section, numeral) "." counter(subsection, numeral) "." counter(article, numeral) "." counter(subarticle, numeral) "\0009";
 }
 
 main caption {
@@ -57,7 +57,7 @@ main caption {
 }
 
 main caption::before {
-    content: "表" counter(table, japanese-informal) "\3000";
+    content: "Table" counter(table, numeral) "\0009";
 }
 
 main figcaption {
@@ -65,7 +65,7 @@ main figcaption {
 }
 
 main figcaption::before {
-    content: "図" counter(figure, japanese-informal) "\3000";
+    content: "Figure" counter(figure, numeral) "\0009";
 }
 
 a {

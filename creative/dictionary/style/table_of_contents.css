@@ -42,21 +42,21 @@
 }
 
 #navigation-table-of-contents > ol > li::before {
-    content: "第" counter(table-of-contents-chapter, japanese-informal) "章\3000";
+    content: "\00A7" counter(table-of-contents-chapter, numeral) ".\0009";
 }
 
 #navigation-table-of-contents > ol > li > ol > li::before {
-    content: "第" counter(table-of-contents-section, japanese-informal) "節\3000";
+    content: "\00A7" counter(table-of-contents-chapter, numeral) "." counter(table-of-contents-section, numeral) "\0009";
 }
 
 #navigation-table-of-contents > ol > li > ol > li > ol > li::before {
-    content: "第" counter(table-of-contents-subsection, japanese-informal) "小節\3000";
+    content: "\00A7" counter(table-of-contents-chapter, numeral) "." counter(table-of-contents-section, numeral) "." counter(table-of-contents-subsection, numeral) "\0009";
 }
 
 #navigation-table-of-contents > ol > li > ol > li > ol > li > ol > li::before {
-    content: "第" counter(table-of-contents-article, japanese-informal) "条\3000";
+    content: "\00A7" counter(table-of-contents-chapter, numeral) "." counter(table-of-contents-section, numeral) "." counter(table-of-contents-subsection, numeral) "." counter(table-of-contents-article, numeral) "\0009";
 }
 
 #navigation-table-of-contents > ol > li > ol > li > ol > li > ol > li > ol > li::before {
-    content: "第" counter(table-of-contents-subarticle, japanese-informal) "項\3000";
+    content: "\00A7" counter(table-of-contents-chapter, numeral) "." counter(table-of-contents-section, numeral) "." counter(table-of-contents-subsection, numeral) "." counter(table-of-contents-article, numeral) "." counter(table-of-contents-subarticle, numeral) "\0009";
 }

@@ -1,5 +1,7 @@
 window.addEventListener("DOMContentLoaded", () => {
-    const user = "tomohiro.kabura";
+    const firstName = "tomohiro";
+    const lastName = "kabura";
+    const user = firstName + "." + lastName;
     const domain = "icloud.com";
     const email = user + "@" + domain;
     const link = document.getElementById("emailLink");

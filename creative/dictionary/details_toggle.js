@@ -4,9 +4,9 @@ document.addEventListener("DOMContentLoaded", () => {
         const summary = details.querySelector("summary");
         const updateText = () => {
             if (details.open) {
-                summary.textContent = "閉";
+                summary.textContent = "\u{9589}";
             } else {
-                summary.textContent = "開";
+                summary.textContent = "\u{958B}";
             }
         };
         details.addEventListener("toggle", updateText);
