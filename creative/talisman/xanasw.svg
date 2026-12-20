@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg width="1125" height="2436" viewBox="0 0 1125 2436" version="1.1" id="svg1" inkscape:version="1.4.4 (dcaf3e7d, 2026-05-05)" sodipodi:docname="xanasw.svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg">
+    <sodipodi:namedview id="namedview1" pagecolor="#ffffff" bordercolor="#000000" borderopacity="0.25" inkscape:showpageshadow="2" inkscape:pageopacity="0.0" inkscape:pagecheckerboard="0" inkscape:deskcolor="#d1d1d1" inkscape:document-units="px" inkscape:zoom="0.26586707" inkscape:cx="586.75939" inkscape:cy="812.43608" inkscape:window-width="1102" inkscape:window-height="751" inkscape:window-x="0" inkscape:window-y="25" inkscape:window-maximized="0" inkscape:current-layer="layer1" />
+    <defs id="defs1">
+        <rect x="562.50003" y="-76.422264" width="257.30244" height="139.6354" id="rect10" />
+    </defs>
+    <g inkscape:label="Layer 1" inkscape:groupmode="layer" id="layer1">
+        <path id="rect1" style="fill:#ff0000" d="M 0,0 H 1125 V 2436 H 0 Z" />
+        <circle style="fill:#ffffff" id="path1" cx="562.5" cy="1218" r="562.5" />
+        <path sodipodi:type="star" style="fill:#ff0000" id="path2" inkscape:flatsided="true" sodipodi:sides="6" sodipodi:cx="562.5" sodipodi:cy="1218" sodipodi:r1="562.5" sodipodi:r2="487.13929" sodipodi:arg1="-1.5707963" sodipodi:arg2="-1.0471976" inkscape:rounded="0" inkscape:randomized="0" d="m 562.50002,655.5 487.13928,281.25001 0,562.49999 -487.13932,281.25 -487.139277,-281.25 1.5e-5,-562.50001 z" />
+        <path style="fill:#000000;stroke:#000000;stroke-opacity:1" d="M 75.328395,936.80598 C 1049.6716,1499.194 1049.6716,1499.194 1049.6716,1499.194 Z" id="path3" />
+        <path style="fill:#000000;stroke:#000000;stroke-opacity:1" d="M 1049.6064,936.69305 75.32838,1499.194 v 0 z" id="path4" />
+        <path style="fill:#000000;stroke:#000000;stroke-opacity:1" d="m 562.50002,655.5 -2e-5,1125 v 0 z" id="path5" />
+    </g>
+</svg>
