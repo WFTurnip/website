@@ -1,26 +1,18 @@
 #!/bin/bash
 set -e
-
 rm -f -- *~ *gf *pk *dvi *aux *l*g *ps *tfm *png *gif *pdf *ind *idx
-
 touch *
-
 echo "コンパイルするファイル名を入力してください．"
 ls **/*.mf
 read -p ">>> " mffile
 echo "ファイル名を${mffile}に確定しました．"
-
 grep '^mode_def' "$(kpsewhich modes.mf)"
-
 echo "METAFONTのコンパイルオプションを選択してください．"
 read -p ">>> " compileoption
 echo "${mffile}のコンパイルをモード${compileoption}で実行します．"
-
 mf-nowin "\mode=${compileoption}; mode_setup; input ${mffile}"
 echo "GFファイル生成完了．"
-
 ls *gf 2>/dev/null || echo "生成ファイルなし．"
-
 for gf in *gf; do
     echo "${gf}からDVI / PKを生成開始．"
     gftopk "$gf"
@@ -30,7 +22,6 @@ done
 echo "生成ファイル一覧"
 ls *dvi 2>/dev/null || echo "生成ファイルなし．"
 ls *pk 2>/dev/null || echo "生成ファイルなし．"
-
 echo "フォントテーブルを出力しますか？"
 echo "yes / no"
 read -p ">>> " check
@@ -40,7 +31,6 @@ if [ "$check" = "yes" ]; then
 elif [ "$check" = "no" ]; then
     echo "フォントテーブルを出力しません．"
 fi
-
 for dvi in *dvi; do
     echo "${dvi}からPSファイルを生成開始．"
     dvips "$dvi"
@@ -48,12 +38,10 @@ for dvi in *dvi; do
 done
 echo "生成ファイル一覧"
 ls *ps 2>/dev/null || echo "生成ファイルなし．"
-
 echo "出力画像のファイル形式を入力してください．"
 echo "png / gif / pdf / dvi"
 read -p ">>> " output
 echo "ファイル形式${output}で出力します．"
-
 case "$output" in
 png)
     echo "出力画像の解像度を数字で入力してください．"
@@ -133,5 +121,4 @@ dvi)
     exit 1
     ;;
 esac
-
 echo "コンパイル処理完了．"

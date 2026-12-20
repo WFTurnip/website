@@ -33,23 +33,23 @@ main h6 {
 }
 
 main h2::before {
-    content: "\00A7" counter(chapter, numeral) ".\0009";
+    content: counter(chapter, numeral) ".\0009";
 }
 
 main h3::before {
-    content: "\00A7" counter(chapter, numeral) "." counter(section, numeral) "\0009";
+    content: counter(chapter, numeral) "." counter(section, numeral) "\0009";
 }
 
 main h4::before {
-    content: "\00A7" counter(chapter, numeral) "." counter(section, numeral) "." counter(subsection, numeral) "\0009";
+    content: counter(chapter, numeral) "." counter(section, numeral) "." counter(subsection, numeral) "\0009";
 }
 
 main h5::before {
-    content: "\00A7" counter(chapter, numeral) "." counter(section, numeral) "." counter(subsection, numeral) "." counter(article, numeral) "\0009";
+    content: counter(chapter, numeral) "." counter(section, numeral) "." counter(subsection, numeral) "." counter(article, numeral) "\0009";
 }
 
 main h6::before {
-    content: "\00A7" counter(chapter, numeral) "." counter(section, numeral) "." counter(subsection, numeral) "." counter(article, numeral) "." counter(subarticle, numeral) "\0009";
+    content: counter(chapter, numeral) "." counter(section, numeral) "." counter(subsection, numeral) "." counter(article, numeral) "." counter(subarticle, numeral) "\0009";
 }
 
 main caption {
@@ -91,11 +91,6 @@ hr {
     border-width: 0;
 }
 
-dl dt,
-dl dd {
-    break-inside: avoid;
-}
-
 sup,
 sub {
     font-variant-caps: all-small-caps;
@@ -104,6 +99,26 @@ sub {
 dl {
     column-count: 1;
     column-rule-style: solid;
+}
+
+dl dt,
+dl dd {
+    break-inside: avoid;
+}
+
+main dt,
+main dd {
+    display: inline;
+    margin: 0;
+}
+
+main dt::after {
+    content: "\0020\2014\0020";
+}
+
+main dd::after {
+    content: "";
+    display: block;
 }
 
 dfn {

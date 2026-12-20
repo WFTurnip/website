@@ -42,21 +42,21 @@
 }
 
 #navigation-table-of-contents > ol > li::before {
-    content: "\00A7" counter(table-of-contents-chapter, numeral) ".\0009";
+    content: counter(table-of-contents-chapter, numeral) ".\0009";
 }
 
 #navigation-table-of-contents > ol > li > ol > li::before {
-    content: "\00A7" counter(table-of-contents-chapter, numeral) "." counter(table-of-contents-section, numeral) "\0009";
+    content: counter(table-of-contents-chapter, numeral) "." counter(table-of-contents-section, numeral) "\0009";
 }
 
 #navigation-table-of-contents > ol > li > ol > li > ol > li::before {
-    content: "\00A7" counter(table-of-contents-chapter, numeral) "." counter(table-of-contents-section, numeral) "." counter(table-of-contents-subsection, numeral) "\0009";
+    content: counter(table-of-contents-chapter, numeral) "." counter(table-of-contents-section, numeral) "." counter(table-of-contents-subsection, numeral) "\0009";
 }
 
 #navigation-table-of-contents > ol > li > ol > li > ol > li > ol > li::before {
-    content: "\00A7" counter(table-of-contents-chapter, numeral) "." counter(table-of-contents-section, numeral) "." counter(table-of-contents-subsection, numeral) "." counter(table-of-contents-article, numeral) "\0009";
+    content: counter(table-of-contents-chapter, numeral) "." counter(table-of-contents-section, numeral) "." counter(table-of-contents-subsection, numeral) "." counter(table-of-contents-article, numeral) "\0009";
 }
 
 #navigation-table-of-contents > ol > li > ol > li > ol > li > ol > li > ol > li::before {
-    content: "\00A7" counter(table-of-contents-chapter, numeral) "." counter(table-of-contents-section, numeral) "." counter(table-of-contents-subsection, numeral) "." counter(table-of-contents-article, numeral) "." counter(table-of-contents-subarticle, numeral) "\0009";
+    content: counter(table-of-contents-chapter, numeral) "." counter(table-of-contents-section, numeral) "." counter(table-of-contents-subsection, numeral) "." counter(table-of-contents-article, numeral) "." counter(table-of-contents-subarticle, numeral) "\0009";
 }

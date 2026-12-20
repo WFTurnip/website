@@ -1,11 +1,8 @@
 #!/bin/bash
 set -e
-
 echo "実行モードを選択して下さい．"
 echo "latex / metafont / erase"
-
 read -p ">>> " readmode
-
 case "$readmode" in
 metafont)
     echo "METAFONTモードを実行します．"
