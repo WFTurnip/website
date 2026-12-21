@@ -4,70 +4,6 @@ body {
     writing-mode: horizontal-tb;
 }
 
-main {
-    counter-reset: chapter figure table;
-}
-
-main h2 {
-    counter-increment: chapter;
-    counter-reset: section;
-}
-
-main h3 {
-    counter-increment: section;
-    counter-reset: subsection;
-}
-
-main h4 {
-    counter-increment: subsection;
-    counter-reset: article;
-}
-
-main h5 {
-    counter-increment: article;
-    counter-reset: subarticle;
-}
-
-main h6 {
-    counter-increment: subarticle;
-}
-
-main h2::before {
-    content: counter(chapter, numeral) ".\0009";
-}
-
-main h3::before {
-    content: counter(chapter, numeral) "." counter(section, numeral) "\0009";
-}
-
-main h4::before {
-    content: counter(chapter, numeral) "." counter(section, numeral) "." counter(subsection, numeral) "\0009";
-}
-
-main h5::before {
-    content: counter(chapter, numeral) "." counter(section, numeral) "." counter(subsection, numeral) "." counter(article, numeral) "\0009";
-}
-
-main h6::before {
-    content: counter(chapter, numeral) "." counter(section, numeral) "." counter(subsection, numeral) "." counter(article, numeral) "." counter(subarticle, numeral) "\0009";
-}
-
-main caption {
-    counter-increment: table;
-}
-
-main caption::before {
-    content: "Table" counter(table, numeral) "\0009";
-}
-
-main figcaption {
-    counter-increment: figure;
-}
-
-main figcaption::before {
-    content: "Figure" counter(figure, numeral) "\0009";
-}
-
 a {
     text-decoration: none;
 }
@@ -79,11 +15,6 @@ a:hover {
 rt {
     font-family: serif;
     font-variant-east-asian: ruby;
-}
-
-dt > figure {
-    display: inline;
-    margin: auto;
 }
 
 hr {
@@ -99,6 +30,11 @@ sub {
 dl {
     column-count: 1;
     column-rule-style: solid;
+}
+
+dt > figure {
+    display: inline;
+    margin: auto;
 }
 
 dl dt,

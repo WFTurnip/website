@@ -280,14 +280,14 @@ async function generateRoot(firstConsonant, secondConsonant, thirdConsonant) {
     head.appendChild(linkTableStyle);
     let linkDetailsToggleStyle = document.createElement("link");
     linkDetailsToggleStyle.rel = "stylesheet";
-    linkDetailsToggleStyle.href = "../../style/details_toggle.css";
+    linkDetailsToggleStyle.href = "../../style/details.css";
     head.appendChild(linkDetailsToggleStyle);
     let linkFavicon = document.createElement("link");
     linkFavicon.rel = "icon";
     linkFavicon.href = "../../favicon_index/" + consonantArray[firstConsonant] + "/" + consonantArray[firstConsonant] + consonantArray[secondConsonant] + consonantArray[thirdConsonant] + ".svg";
     head.appendChild(linkFavicon);
     let sourceDetailsToggleScript = document.createElement("script");
-    sourceDetailsToggleScript.src = "../../details_toggle.js";
+    sourceDetailsToggleScript.src = "../../details.js";
     head.appendChild(sourceDetailsToggleScript);
     let body = document.body;
     let breadcrumb = document.createElement("ol");

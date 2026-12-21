@@ -3,7 +3,7 @@ function generateConsonantHexiagramFigure(svg, svgNameSpace, width, height, apex
     let centerX = width / 2;
     let centerY = height / 2;
     for (let i = 0; i <= apex; i++) {
-        for (let j = 2; j <= 3; j++) {
+        for (let j = 1; j <= 3; j++) {
             let line = document.createElementNS(svgNameSpace, "line");
             let x1 = centerX + centerX * Math.sin(i * Math.PI / (apex / 2));
             let y1 = centerY + centerY * Math.cos(i * Math.PI / (apex / 2));
@@ -127,7 +127,7 @@ function generateConsonantConceptFigure() {
     let centerX = width / 2;
     let centerY = height / 2;
     for (let i = 0; i <= apex; i++) {
-        for (let j = 2; j <= 3; j++) {
+        for (let j = 1; j <= 3; j++) {
             let line = document.createElementNS(svgNameSpace, "line");
             let x1 = centerX + centerX * Math.sin(i * Math.PI / (apex / 2));
             let y1 = centerY + centerY * Math.cos(i * Math.PI / (apex / 2));
@@ -160,7 +160,7 @@ function generatePrefixConsonantFigure() {
     let centerX = width / 2;
     let centerY = height / 2;
     for (let i = 0; i <= apex; i++) {
-        for (let j = 2; j <= 3; j++) {
+        for (let j = 1; j <= 3; j++) {
             let line = document.createElementNS(svgNameSpace, "line");
             let x1 = centerX + centerX * Math.sin(i * Math.PI / (apex / 2));
             let y1 = centerY + centerY * Math.cos(i * Math.PI / (apex / 2));
@@ -193,7 +193,7 @@ function generateSuffixConsonantFigure() {
     let centerX = width / 2;
     let centerY = height / 2;
     for (let i = 0; i <= apex; i++) {
-        for (let j = 2; j <= 3; j++) {
+        for (let j = 1; j <= 3; j++) {
             let line = document.createElementNS(svgNameSpace, "line");
             let x1 = centerX + centerX * Math.sin(i * Math.PI / (apex / 2));
             let y1 = centerY + centerY * Math.cos(i * Math.PI / (apex / 2));
@@ -521,7 +521,7 @@ function generateArticleConjugationFigure() {
     let centerX = width / 2;
     let centerY = height / 2;
     for (let i = 0; i <= apex; i++) {
-        for (let j = 2; j <= 3; j++) {
+        for (let j = 1; j <= 3; j++) {
             let line = document.createElementNS(svgNameSpace, "line");
             let x1 = centerX + centerX * Math.sin(i * Math.PI / (apex / 2));
             let y1 = centerY + centerY * Math.cos(i * Math.PI / (apex / 2));
@@ -554,7 +554,7 @@ function generateVerbConjugationFigure() {
     let centerX = width / 2;
     let centerY = height / 2;
     for (let i = 0; i <= apex; i++) {
-        for (let j = 2; j <= 3; j++) {
+        for (let j = 1; j <= 3; j++) {
             let line = document.createElementNS(svgNameSpace, "line");
             let x1 = centerX + centerX * Math.sin(i * Math.PI / (apex / 2));
             let y1 = centerY + centerY * Math.cos(i * Math.PI / (apex / 2));
@@ -587,7 +587,7 @@ function generateAdjectiveConjugationFigure() {
     let centerX = width / 2;
     let centerY = height / 2;
     for (let i = 0; i <= apex; i++) {
-        for (let j = 2; j <= 3; j++) {
+        for (let j = 1; j <= 3; j++) {
             let line = document.createElementNS(svgNameSpace, "line");
             let x1 = centerX + centerX * Math.sin(i * Math.PI / (apex / 2));
             let y1 = centerY + centerY * Math.cos(i * Math.PI / (apex / 2));
@@ -620,7 +620,7 @@ function generateParticleConjugationFigure() {
     let centerX = width / 2;
     let centerY = height / 2;
     for (let i = 0; i <= apex; i++) {
-        for (let j = 2; j <= 3; j++) {
+        for (let j = 1; j <= 3; j++) {
             let line = document.createElementNS(svgNameSpace, "line");
             let x1 = centerX + centerX * Math.sin(i * Math.PI / (apex / 2));
             let y1 = centerY + centerY * Math.cos(i * Math.PI / (apex / 2));
@@ -653,7 +653,7 @@ function generateAdverbConjugationFigure() {
     let centerX = width / 2;
     let centerY = height / 2;
     for (let i = 0; i <= apex; i++) {
-        for (let j = 2; j <= 3; j++) {
+        for (let j = 1; j <= 3; j++) {
             let line = document.createElementNS(svgNameSpace, "line");
             let x1 = centerX + centerX * Math.sin(i * Math.PI / (apex / 2));
             let y1 = centerY + centerY * Math.cos(i * Math.PI / (apex / 2));
@@ -686,7 +686,7 @@ function generateNounConjugationFigure() {
     let centerX = width / 2;
     let centerY = height / 2;
     for (let i = 0; i <= apex; i++) {
-        for (let j = 2; j <= 3; j++) {
+        for (let j = 1; j <= 3; j++) {
             let line = document.createElementNS(svgNameSpace, "line");
             let x1 = centerX + centerX * Math.sin(i * Math.PI / (apex / 2));
             let y1 = centerY + centerY * Math.cos(i * Math.PI / (apex / 2));
