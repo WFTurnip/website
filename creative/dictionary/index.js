@@ -3,9 +3,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!lastSection) {
         return;
     }
-    const indexNodes = Array.from(
-        document.querySelectorAll("main dfn")
-    ).filter(index => !index.closest("nav h2"));
+    const indexNodes = Array.from(document.querySelectorAll("main dfn")).filter(index => !index.closest("nav h2"));
     if (indexNodes.length === 0) {
         return;
     }
@@ -23,10 +21,18 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!index.id) {
             index.id = "index-" + number;
         }
+        const sup = document.createElement("sup");
+        const reference = document.createElement("a");
+        reference.href = "#description-" + number;
+        reference.textContent = "[" + number + "]";
+        reference.className = "index-reference";
+        sup.appendChild(reference);
+        index.after(sup);
         const descriptionTermText = index.textContent.trim();
         if (!indexes.has(descriptionTermText)) {
             const descriptionTerm = document.createElement("dt");
             descriptionTerm.textContent = descriptionTermText;
+            descriptionTerm.id = "description-" + number;
             const descriptionDetails = document.createElement("dd");
             descriptionList.appendChild(descriptionTerm);
             descriptionList.appendChild(descriptionDetails);
