@@ -42,21 +42,6 @@ dl dd {
     break-inside: avoid;
 }
 
-main dt,
-main dd {
-    display: inline;
-    margin: 0;
-}
-
-main dt::after {
-    content: "\0020\2014\0020";
-}
-
-main dd::after {
-    content: "";
-    display: block;
-}
-
 dfn {
     font-style: normal;
     font-weight: bold;

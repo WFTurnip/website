@@ -1,5 +1,5 @@
 window.addEventListener("DOMContentLoaded", () => {
-    const text = "Ceqerwlicusw Celemeniqikw Cinarwziqilw";
+    const text = "ceqerwlicusw cinarwziqilw";
     let index = 0;
     const elements = document.querySelectorAll(".typing-text");
     /**
