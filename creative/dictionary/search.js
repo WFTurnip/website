@@ -22,6 +22,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         searchResultMessage.textContent = "検索語が入力されていないので，検索を行いません．";
         searchResultMessage.classList.add("warning");
         searchResultContainer.appendChild(searchResultMessage);
+        console.warn("検索語が入力されていないので，検索を行いません．");
         return;
     } else {
         document.title = searchWord.toUpperCase() + "の検索結果";
@@ -31,12 +32,22 @@ document.addEventListener("DOMContentLoaded", async () => {
         titleContainerSpan.setAttribute("translate", "no");
         titleContainer.appendChild(titleContainerSpan);
         titleContainer.append("の検索結果");
+        const resultList = document.querySelectorAll("ol li:nth-child(2)");
+        resultList.forEach((list) => {
+            const resultListSpan = document.createElement("span");
+            resultListSpan.textContent = searchWord;
+            resultListSpan.classList.add("xesada");
+            resultListSpan.setAttribute("translate", "no");
+            list.replaceChildren(resultListSpan);
+            list.append("の検索結果");
+        });
     }
     if (!consonants && !roots && !words) {
         const searchOptionMessage = document.createElement("p");
         searchOptionMessage.textContent = "絞込設定が選択されていないので，絞り込み検索を行いません．";
         searchOptionMessage.classList.add("warning");
         searchOptionContainer.appendChild(searchOptionMessage);
+        console.warn("絞込設定が選択されていないので，絞り込み検索を行いません．");
     } else {
         const menu = document.createElement("menu");
         menu.classList.add("options");
@@ -84,7 +95,8 @@ async function consonantsSearch(searchWordLower, isTrue, anyOptionTrue) {
         const data = await fetchFileForSearch(filename);
         const filtered = filterData(data, searchWordLower, "consonants");
         filtered.forEach(item => {
-            const consonantIndex = document.createElement("p");
+            const consonantDescriptionList = document.createElement("dl");
+            const consonantIndex = document.createElement("dt");
             const consonant = document.createElement("b");
             consonant.textContent = searchWordLower.charAt(0);
             consonant.classList.add("xesada");
@@ -93,8 +105,9 @@ async function consonantsSearch(searchWordLower, isTrue, anyOptionTrue) {
             const consonantConcept = document.createElement("span");
             consonantConcept.textContent = item.consonantConcept;
             consonantIndex.append(consonantConcept);
-            details.appendChild(consonantIndex);
-            const consonantHref = document.createElement("p");
+            consonantDescriptionList.appendChild(consonantIndex);
+            details.appendChild(consonantDescriptionList);
+            const consonantHref = document.createElement("dd");
             const anchor = document.createElement("a");
             const span = document.createElement("b");
             span.classList.add("xesada");
@@ -103,7 +116,9 @@ async function consonantsSearch(searchWordLower, isTrue, anyOptionTrue) {
             anchor.href = "html_index" + "/" + item.consonantHtmlHref;
             anchor.append(span, "を頭字とする語根の一覧");
             consonantHref.appendChild(anchor);
-            details.appendChild(consonantHref);
+            consonantDescriptionList.appendChild(consonantHref);
+            details.appendChild(consonantDescriptionList);
+            console.log("子音情報を取得しました：", item.consonant);
         });
     } catch (error) {
         console.error(error);
@@ -133,7 +148,8 @@ async function rootsSearch(searchWordLower, isTrue, anyOptionTrue) {
         const data = await fetchFileForSearch(filename);
         const filtered = filterData(data, searchWordLower, "roots");
         filtered.forEach(item => {
-            const rootIndex = document.createElement("p");
+            const rootDescriptionList = document.createElement("dl");
+            const rootIndex = document.createElement("dt");
             const root = document.createElement("b");
             root.textContent = item.root;
             root.classList.add("xesada");
@@ -142,8 +158,9 @@ async function rootsSearch(searchWordLower, isTrue, anyOptionTrue) {
             const rootConcept = document.createElement("span");
             rootConcept.textContent = item.rootConcept;
             rootIndex.appendChild(rootConcept);
-            details.appendChild(rootIndex);
-            const rootHref = document.createElement("p");
+            rootDescriptionList.appendChild(rootIndex);
+            details.appendChild(rootDescriptionList);
+            const rootHref = document.createElement("dd");
             const anchor = document.createElement("a");
             const span = document.createElement("b");
             span.classList.add("xesada");
@@ -152,7 +169,8 @@ async function rootsSearch(searchWordLower, isTrue, anyOptionTrue) {
             anchor.href = "html_index" + "/" + item.rootHtmlHref;
             anchor.append(span, "を語根とする語の一覧");
             rootHref.appendChild(anchor);
-            details.appendChild(rootHref);
+            rootDescriptionList.appendChild(rootHref);
+            console.log("語根情報を取得しました：", item.root);
         });
     } catch (error) {
         console.error(error);
@@ -185,7 +203,8 @@ async function wordsSearch(searchWordLower, isTrue, anyOptionTrue) {
         const data = await fetchFileForSearch(filename);
         const filtered = filterData(data, searchWordLower, "words");
         filtered.forEach(item => {
-            const wordIndex = document.createElement("p");
+            const wordDescriptionList = document.createElement("dl");
+            const wordIndex = document.createElement("dt");
             const index = document.createElement("strong");
             index.textContent = item.word;
             index.classList.add("index", "xesada");
@@ -204,11 +223,12 @@ async function wordsSearch(searchWordLower, isTrue, anyOptionTrue) {
             wordPartOfSpeech.textContent = item.wordPartOfSpeech;
             wordPartOfSpeech.classList.add("part-of-speech");
             wordIndex.append(wordPartOfSpeech);
-            details.appendChild(wordIndex);
-            const wordMeaning = document.createElement("p");
+            wordDescriptionList.appendChild(wordIndex);
+            details.appendChild(wordDescriptionList);
+            const wordMeaning = document.createElement("dd");
             wordMeaning.textContent = item.wordMeaning;
-            details.appendChild(wordMeaning);
-            const wordLink = document.createElement("p");
+            wordDescriptionList.appendChild(wordMeaning);
+            const wordLink = document.createElement("dd");
             const anchor = document.createElement("a");
             const word = document.createElement("span");
             word.classList.add("xesada");
@@ -216,7 +236,9 @@ async function wordsSearch(searchWordLower, isTrue, anyOptionTrue) {
             anchor.href = "html_index" + "/" + item.wordHtmlHref + ":~:text=" + encodeURIComponent(item.word) + encodeURIComponent("/" + item.wordPronunciation + "/") + encodeURIComponent(item.wordCases) + encodeURIComponent(item.wordPartOfSpeech);
             anchor.append(searchChars, "を語根とする語の一覧#", word);
             wordLink.appendChild(anchor);
-            details.appendChild(wordLink);
+            wordDescriptionList.appendChild(wordLink);
+            details.appendChild(wordDescriptionList);
+            console.log("単語情報を取得しました：", item.word);
         });
     } catch (error) {
         console.error(error);
