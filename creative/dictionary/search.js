@@ -9,33 +9,34 @@ document.addEventListener("DOMContentLoaded", async () => {
     document.getElementById("consonants").checked = consonants;
     document.getElementById("roots").checked = roots;
     document.getElementById("words").checked = words;
-    const searchResultContainer = document.getElementById("searchResult");
+    const titleContainer = document.querySelector("h1");
     const searchOptionContainer = document.getElementById("option");
-    const resultContainer = document.getElementById("result");
-    searchResultContainer.innerHTML = "";
+    const searchResultContainer = document.getElementById("search-result");
+    titleContainer.innerHTML = "";
     searchOptionContainer.innerHTML = "";
-    resultContainer.innerHTML = "";
+    searchResultContainer.innerHTML = "";
     if (!searchWord) {
-        const message = document.createElement("p");
-        message.textContent = "検索語が入力されていないので，検索を行いません．";
-        message.classList.add("warning");
-        searchResultContainer.appendChild(message);
+        document.title = "検索結果";
+        titleContainer.textContent = "検索結果";
+        const searchResultMessage = document.createElement("p");
+        searchResultMessage.textContent = "検索語が入力されていないので，検索を行いません．";
+        searchResultMessage.classList.add("warning");
+        searchResultContainer.appendChild(searchResultMessage);
         return;
     } else {
-        const searchResult = document.createElement("p");
-        const searchResultSpan = document.createElement("b");
-        searchResultSpan.textContent = searchWord;
-        searchResultSpan.classList.add("xesada");
-        searchResultSpan.setAttribute("translate", "no");
-        searchResult.appendChild(searchResultSpan);
-        searchResult.append("の検索結果");
-        searchResultContainer.appendChild(searchResult);
+        document.title = searchWord.toUpperCase() + "の検索結果";
+        const titleContainerSpan = document.createElement("span");
+        titleContainerSpan.textContent = searchWord;
+        titleContainerSpan.classList.add("xesada");
+        titleContainerSpan.setAttribute("translate", "no");
+        titleContainer.appendChild(titleContainerSpan);
+        titleContainer.append("の検索結果");
     }
     if (!consonants && !roots && !words) {
-        const message = document.createElement("p");
-        message.textContent = "絞込設定が選択されていないので，絞り込み検索を行いません．";
-        message.classList.add("warning");
-        searchOptionContainer.appendChild(message);
+        const searchOptionMessage = document.createElement("p");
+        searchOptionMessage.textContent = "絞込設定が選択されていないので，絞り込み検索を行いません．";
+        searchOptionMessage.classList.add("warning");
+        searchOptionContainer.appendChild(searchOptionMessage);
     } else {
         const menu = document.createElement("menu");
         menu.classList.add("options");
@@ -56,13 +57,13 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
         menu.appendChild(createOptionList("子音検索：", consonants));
         menu.appendChild(createOptionList("語根検索：", roots));
-        menu.appendChild(createOptionList("単単語検索：", words));
+        menu.appendChild(createOptionList("単語検索：", words));
         searchOptionContainer.appendChild(menu);
     }
     const anyOptionTrue = consonants || roots || words;
-    resultContainer.appendChild(await consonantsSearch(searchWordLower, consonants, anyOptionTrue));
-    resultContainer.appendChild(await rootsSearch(searchWordLower, roots, anyOptionTrue));
-    resultContainer.appendChild(await wordsSearch(searchWordLower, words, anyOptionTrue));
+    searchResultContainer.appendChild(await consonantsSearch(searchWordLower, consonants, anyOptionTrue));
+    searchResultContainer.appendChild(await rootsSearch(searchWordLower, roots, anyOptionTrue));
+    searchResultContainer.appendChild(await wordsSearch(searchWordLower, words, anyOptionTrue));
 });
 /**
  * 子音検索を行う関数
@@ -107,7 +108,7 @@ async function consonantsSearch(searchWordLower, isTrue, anyOptionTrue) {
     } catch (error) {
         console.error(error);
         const message = document.createElement("p");
-        message.textContent = "子音の取得に失敗しました．";
+        message.textContent = "子音情報の取得に失敗しました．";
         message.classList.add("warning");
         details.appendChild(message);
     }
@@ -156,7 +157,7 @@ async function rootsSearch(searchWordLower, isTrue, anyOptionTrue) {
     } catch (error) {
         console.error(error);
         const message = document.createElement("p");
-        message.textContent = "語根の取得に失敗しました．";
+        message.textContent = "語根情報の取得に失敗しました．";
         message.classList.add("warning");
         details.appendChild(message);
     }
@@ -220,7 +221,7 @@ async function wordsSearch(searchWordLower, isTrue, anyOptionTrue) {
     } catch (error) {
         console.error(error);
         const message = document.createElement("p");
-        message.textContent = "単語の取得に失敗しました．";
+        message.textContent = "単語情報の取得に失敗しました．";
         message.classList.add("warning");
         details.appendChild(message);
     }
@@ -230,13 +231,13 @@ async function wordsSearch(searchWordLower, isTrue, anyOptionTrue) {
  * 検索語に応じて`JSON`ファイルをフェッチする関数
  * @param {String} searchWord 検索語
  * @returns フェッチしたデータの`JSON`オブジェクト
- * @throws 檔案が見つからない場合のエラー
+ * @throws ファイルが見つからない場合のエラー
  */
 async function fetchFileForSearch(searchWord) {
     const filename = "json_index" + "/" + encodeURIComponent(searchWord) + ".json";
     const response = await fetch(filename);
     if (!response.ok) {
-        throw new Error("檔案が見つかりませんでした．");
+        throw new Error("ファイルが見つかりませんでした．");
     }
     return await response.json();
 }
