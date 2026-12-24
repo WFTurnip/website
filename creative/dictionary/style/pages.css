@@ -9,8 +9,8 @@
     label,
     legend,
     fieldset {
-        background-color: #76494c;
-        color: #daa520;
+        background-color: #fff5e1;
+        color: #3b3f3f;
         border-color: #4fb6b6;
         caret-color: #973c3f;
     }
@@ -85,7 +85,7 @@
     label,
     legend,
     fieldset {
-        background-color: #1f1b1c;
+        background-color: #1b1718;
         color: #e8e5dd;
         border-color: #4fb6b6;
         caret-color: #973c3f;
