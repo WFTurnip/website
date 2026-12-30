@@ -1,26 +1,26 @@
-#navigation-index h2 {
+#index-navigation h2 {
     counter-increment: none;
 }
 
-#navigation-index h2::before {
+#index-navigation h2::before {
     content: "";
 }
 
-#navigation-index dl {
+#index-navigation dl {
     column-count: 2;
 }
 
-#navigation-index dt,
-#navigation-index dd {
+#index-navigation dt,
+#index-navigation dd {
     display: inline;
     margin: 0;
 }
 
-#navigation-index dt::after {
+#index-navigation dt::after {
     content: "\0020\2014\0020";
 }
 
-#navigation-index dd::after {
+#index-navigation dd::after {
     content: "";
     display: block;
 }

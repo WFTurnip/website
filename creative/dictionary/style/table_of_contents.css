@@ -1,62 +1,62 @@
-#navigation-table-of-contents {
+#table-of-contents-navigation {
     counter-reset: table-of-contents-chapter;
     column-count: 1;
     column-rule-style: solid;
 }
 
-#navigation-table-of-contents h2 {
+#table-of-contents-navigation h2 {
     counter-increment: none;
 }
 
-#navigation-table-of-contents h2::before {
+#table-of-contents-navigation h2::before {
     content: "";
 }
 
-#navigation-table-of-contents > ol > li {
+#table-of-contents-navigation > ol > li {
     counter-increment: table-of-contents-chapter;
     counter-reset: table-of-contents-section;
     list-style: none;
 }
 
-#navigation-table-of-contents > ol > li > ol > li {
+#table-of-contents-navigation > ol > li > ol > li {
     counter-increment: table-of-contents-section;
     counter-reset: table-of-contents-subsection;
     list-style: none;
 }
 
-#navigation-table-of-contents > ol > li > ol > li > ol > li {
+#table-of-contents-navigation > ol > li > ol > li > ol > li {
     counter-increment: table-of-contents-subsection;
     counter-reset: table-of-contents-article;
     list-style: none;
 }
 
-#navigation-table-of-contents > ol > li > ol > li > ol > li > ol > li {
+#table-of-contents-navigation > ol > li > ol > li > ol > li > ol > li {
     counter-increment: table-of-contents-article;
     counter-reset: table-of-contents-subarticle;
     list-style: none;
 }
 
-#navigation-table-of-contents > ol > li > ol > li > ol > li > ol > li > ol > li {
+#table-of-contents-navigation > ol > li > ol > li > ol > li > ol > li > ol > li {
     counter-increment: table-of-contents-subarticle;
     list-style: none;
 }
 
-#navigation-table-of-contents > ol > li::before {
+#table-of-contents-navigation > ol > li::before {
     content: counter(table-of-contents-chapter, numeral) ".\0009";
 }
 
-#navigation-table-of-contents > ol > li > ol > li::before {
+#table-of-contents-navigation > ol > li > ol > li::before {
     content: counter(table-of-contents-chapter, numeral) "." counter(table-of-contents-section, numeral) "\0009";
 }
 
-#navigation-table-of-contents > ol > li > ol > li > ol > li::before {
+#table-of-contents-navigation > ol > li > ol > li > ol > li::before {
     content: counter(table-of-contents-chapter, numeral) "." counter(table-of-contents-section, numeral) "." counter(table-of-contents-subsection, numeral) "\0009";
 }
 
-#navigation-table-of-contents > ol > li > ol > li > ol > li > ol > li::before {
+#table-of-contents-navigation > ol > li > ol > li > ol > li > ol > li::before {
     content: counter(table-of-contents-chapter, numeral) "." counter(table-of-contents-section, numeral) "." counter(table-of-contents-subsection, numeral) "." counter(table-of-contents-article, numeral) "\0009";
 }
 
-#navigation-table-of-contents > ol > li > ol > li > ol > li > ol > li > ol > li::before {
+#table-of-contents-navigation > ol > li > ol > li > ol > li > ol > li > ol > li::before {
     content: counter(table-of-contents-chapter, numeral) "." counter(table-of-contents-section, numeral) "." counter(table-of-contents-subsection, numeral) "." counter(table-of-contents-article, numeral) "." counter(table-of-contents-subarticle, numeral) "\0009";
 }
