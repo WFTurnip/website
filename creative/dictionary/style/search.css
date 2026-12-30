@@ -32,7 +32,7 @@ rt {
 
 dt,
 .warning,
-.false,
-.true {
+.true,
+.false {
     font-weight: bold;
 }
