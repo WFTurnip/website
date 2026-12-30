@@ -1,6 +1,7 @@
 #TITLE MONOCHROME BATTLEFIELD NES
 $LOOP=1;
 T170
+R1
 @5@W2
 O3
 L1
@@ -34,6 +35,7 @@ L8
 :/
 :/
 ;
+R1
 @5@W4
 O4
 L8
@@ -105,6 +107,7 @@ L8
 /:8<E>A<CE><F>A<DF><E>A<CE><D>A-B<D>:/
 :/
 ;
+R1
 @6-1
 @E1,0,0,128,0
 O5
@@ -135,6 +138,8 @@ O4
 @7
 O0
 L32
+/:/:AR://:CR:/:/
+/:8AR:/
 /:28E-R/:3CR:/://:4E&E&E&ERRRR:/
 /:15DRRRCRRRA&ARRCRRR://:8AR:/
 /:$LOOP
