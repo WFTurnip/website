@@ -40,7 +40,6 @@ document.addEventListener("DOMContentLoaded", () => {
         const indexAnchorLink = document.createElement("a");
         indexAnchorLink.href = "#" + indexEntry.id;
         indexAnchorLink.textContent = "[" + appearanceNumber + "]";
-        indexAnchorLink.className = "index-reference";
         indexMarker.appendChild(indexAnchorLink);
         defineElements.after(indexMarker);
         const anchorText = indexEntry.details;
