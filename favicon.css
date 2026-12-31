@@ -1,0 +1,31 @@
+.background {
+    fill: #8f8f8f;
+}
+
+.east {
+    fill: #00ffff;
+}
+
+.south {
+    fill: #ff0000;
+}
+
+.west {
+    fill: #ffffff;
+}
+
+.north {
+    fill: #000000;
+}
+
+.center {
+    fill: #ffff00;
+}
+
+.others {
+    fill: #c8c8c8;
+}
+
+.emblem {
+    fill: #daa520;
+}

@@ -3,7 +3,7 @@ window.addEventListener("DOMContentLoaded", () => {
     const lastName = "kabura";
     const user = firstName + "." + lastName;
     const domain = "icloud.com";
-    const email = user + "@" + domain;
-    const link = document.getElementById("emailLink");
-    link.href = "mailto:" + email;
+    const eMail = user + "@" + domain;
+    const link = document.getElementById("e-mail-link");
+    link.href = "mailto:" + eMail;
 });

@@ -71,6 +71,11 @@ body {
     font-variant-ligatures: contextual;
 }
 
+select {
+    font-family: serif;
+    font-variant-ligatures: contextual;
+}
+
 h1 {
     text-transform: uppercase;
 }
